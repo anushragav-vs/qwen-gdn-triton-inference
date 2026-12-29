@@ -326,8 +326,8 @@ def fast_fast_rmsnorm_zc(x: torch.Tensor, weight: torch.Tensor, eps: float) -> t
     return y.view(orig_shape)
 
 
-BUCKETS = (1, 2, 4, 8, 16, 32)
-MAX_B = 32
+BUCKETS = (1, 2, 4, 8, 16, 32, 64)
+MAX_B = 64
 MAX_SEQ = 4352
 
 
