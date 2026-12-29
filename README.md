@@ -77,27 +77,29 @@ The decode path preallocates static tensors and is captured once per supported b
 
 Detailed design PDFs for each optimization component:
 
-1. [GDN Prefill Design](./gdn_prefill.pdf)
-2. [GDN Decode Design](./gdn_decode.pdf)
-3. [Conv1D Prefill Design](./conv1d_prefill.pdf)
-4. [Conv1D Decode Design](./conv1d_decode.pdf)
-5. [Gated RMSNorm Design](./gated_rmsnorm.pdf)
-6. [Backbone Design](./backbone.pdf)
+1. [GDN Prefill Design](./docs/gdn_prefill.pdf)
+2. [GDN Decode Design](./docs/gdn_decode.pdf)
+3. [Conv1D Prefill Design](./docs/conv1d_prefill.pdf)
+4. [Conv1D Decode Design](./docs/conv1d_decode.pdf)
+5. [Gated RMSNorm Design](./docs/gated_rmsnorm.pdf)
+6. [Backbone Design](./docs/backbone.pdf)
 
-> The PDF files are currently stored at the repository root; links resolve directly to each design document.
+> The PDF files are stored in [`docs/`](./docs/); links resolve directly to each design document.
 
 ---
 
 ## Repository Layout
 
 ```text
-solution.py          End-to-end backbone and custom Triton kernels
-backbone.pdf         CUDA Graph and end-to-end backbone design
-conv1d_prefill.pdf   Conv1D prefill kernel design
-conv1d_decode.pdf    Conv1D decode kernel design
-gated_rmsnorm.pdf    Gated RMSNorm kernel design
-gdn_prefill.pdf      GDN prefill / block WY design
-gdn_decode.pdf       GDN decode kernel design
+README.md                Project documentation and benchmark summary
+solution.py              End-to-end backbone and custom Triton kernels
+docs/
+  backbone.pdf           CUDA Graph and end-to-end backbone design
+  conv1d_decode.pdf      Conv1D decode kernel design
+  conv1d_prefill.pdf     Conv1D prefill kernel design
+  gated_rmsnorm.pdf      Gated RMSNorm kernel design
+  gdn_decode.pdf         GDN decode kernel design
+  gdn_prefill.pdf        GDN prefill / block WY design
 ```
 
 ---
