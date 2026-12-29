@@ -15,7 +15,7 @@ The model architecture contains **18 Gated DeltaNet linear-attention layers** an
 
 - Custom Triton kernels for Conv1D prefill/decode, gated RMSNorm, GDN decode/prefill, and GQA decode
 - FP16 Tensor-Core GDN prefill using a **2-level, 4×8 block WY solver**
-- Bucketed CUDA Graph decode for batch sizes `1, 2, 4, 8, 16, 32`
+- Bucketed CUDA Graph decode for batch sizes `1, 2, 4, 8, 16, 32, 64`
 - Fused HBM-efficient GDN prefill preparation and chunk state propagation
 - Mixed BF16/FP32 state handling for numerical stability
 - End-to-end implementation of the 24-layer Qwen3.5-0.8B backbone
@@ -69,7 +69,7 @@ The 24-layer loop applies an attention or linear-attention block followed by a g
 
 ### CUDA Graph Strategy
 
-The decode path preallocates static tensors and is captured once per supported batch-size bucket: `1, 2, 4, 8, 16, 32`. The graph pool is shared across captures, and cache tensors are restored after graph capture setup.
+The decode path preallocates static tensors and is captured once per supported batch-size bucket: `1, 2, 4, 8, 16, 32, 64`. The graph pool is shared across captures, and cache tensors are restored after graph capture setup.
 
 ---
 
